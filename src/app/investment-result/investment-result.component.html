@@ -1,0 +1,28 @@
+@if (!results()) {
+<p class="center">please enter the values and press calculate</p>
+}@else {
+<table>
+    <thead>
+        <tr>
+        
+            <th>year</th>
+            <th>investment value</th>
+            <th>interest (year)</th>
+            <th>total Interest</th>
+            <th>investment capital</th>
+        
+        </tr>
+    </thead>
+    <tbody>
+        @for (item of results() ; track item.year) {
+        <tr>
+            <td>{{item.year}}</td>
+            <td>{{item.annualInvestment.toFixed(2)| currency}}</td>
+            <td>{{item.interest.toFixed(2)| currency}}</td>
+            <td>{{item.totalInterest.toFixed(2)| currency }}</td>
+            <td>{{item.totalAmountInvested.toFixed(2)| currency}}</td>
+        }
+    </tbody>
+</table>
+
+}
